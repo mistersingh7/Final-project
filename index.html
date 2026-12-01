@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYAL HOTEL | Luxury Hotel Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <a href="#home" class="brand-logo">ROYAL<span>HOTEL</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#booking">Book Now</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#profile">Profile</a>
+      <div class="nav-auth" id="navAuthArea">
+        <button type="button" class="btn nav-action-btn" id="openAuthBtn">Login / Register</button>
+      </div>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+  </header>
+
+  <main>
+
+    <!-- ================= 1. HERO & HOME SEARCH ================= -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="hero-eyebrow">LUXURY STAYS ACROSS INDIA</p>
+        <h1>Find Your Perfect Royal Stay</h1>
+        <p class="hero-subtitle">
+          Discover handpicked heritage palaces, business suites, and luxury resorts with transparent pricing and instant reservation.
+        </p>
+
+        <form class="hero-search-bar" id="heroSearchForm">
+          <input
+            type="text"
+            id="heroSearchInput"
+            placeholder="Search hotel name or city (Patna, Delhi, Mumbai, Jaipur...)"
+          />
+          <select id="heroCitySelect">
+            <option value="">All Cities</option>
+            <option value="Patna">Patna</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+          <select id="heroBudgetSelect">
+            <option value="">Any Budget</option>
+            <option value="3500">Under ₹3,500</option>
+            <option value="5000">Under ₹5,000</option>
+            <option value="10000">Under ₹10,000</option>
+          </select>
+          <button type="submit" class="btn">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= 2. HOTEL LISTING & SEARCH ================= -->
+    <section class="section" id="hotels">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Explore Our Luxury Hotels</h2>
+          <p class="section-subtitle">Search by property name, filter by city or budget, and inspect room tiers before booking.</p>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="hotelSearchInput" placeholder="Search hotel name or location..." />
+          <select id="hotelCityFilter">
+            <option value="">All Cities</option>
+            <option value="Patna">Patna</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Jaipur">Jaipur</option>
+          </select>
+          <select id="hotelPriceFilter">
+            <option value="">Any Price</option>
+            <option value="3500">Up to ₹3,500 / night</option>
+            <option value="5000">Up to ₹5,000 / night</option>
+            <option value="10000">Up to ₹10,000 / night</option>
+          </select>
+          <select id="hotelSortFilter">
+            <option value="default">Sort: Featured</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="ratingHigh">Rating: High to Low</option>
+          </select>
+          <button type="button" class="btn btn-dark" id="resetHotelFilters">Reset</button>
+        </div>
+
+        <p class="results-count" id="hotelCount">Showing 9 Hotels</p>
+
+        <div class="room-grid" id="hotelContainer"></div>
+
+        <div class="empty-state hidden" id="noHotelsMsg">
+          <h3>No Hotels Found</h3>
+          <p>Try adjusting your search keywords or selecting another city.</p>
+          <button type="button" class="btn" id="clearSearchBtn">Show All Hotels</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. HOTEL PRICE CALCULATOR ================= -->
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Hotel Price Calculator</h2>
+          <p class="section-subtitle">Plan your stay budget with an instant breakdown of room tariff, extra beds, and 12% GST.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card card-pad">
+            <h3 class="card-title">Estimate Stay Cost</h3>
+
+            <div class="input-group">
+              <label for="calcGuestName">Guest Name</label>
+              <input type="text" id="calcGuestName" placeholder="Enter your name" />
+            </div>
+
+            <div class="input-group">
+              <label for="calcRoomType">Select Room Type</label>
+              <select id="calcRoomType">
+                <option value="">Choose a room category</option>
+                <option value="2800">Standard Room — ₹2,800 / night</option>
+                <option value="4200">Deluxe Room — ₹4,200 / night</option>
+                <option value="6500">Luxury Suite — ₹6,500 / night</option>
+                <option value="12500">Royal Heritage Villa — ₹12,500 / night</option>
+              </select>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="calcCheckIn">Check-in Date</label>
+                <input type="date" id="calcCheckIn" />
+              </div>
+              <div class="input-group">
+                <label for="calcCheckOut">Check-out Date</label>
+                <input type="date" id="calcCheckOut" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="calcGuests">Number of Guests</label>
+                <input type="number" id="calcGuests" min="1" max="10" value="2" />
+              </div>
+              <div class="input-group">
+                <label for="calcExtraBed">Extra Bed</label>
+                <select id="calcExtraBed">
+                  <option value="0">No Extra Bed</option>
+                  <option value="500">1 Extra Bed (₹500 / night)</option>
+                  <option value="1000">2 Extra Beds (₹1,000 / night)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-full" id="calculatePriceBtn">Calculate Price</button>
+              <button type="button" class="btn btn-dark" id="resetCalcBtn">Reset</button>
+            </div>
+            <p class="error-msg" id="calcError"></p>
+          </div>
+
+          <div class="card card-pad">
+            <h3 class="card-title">Price Breakdown</h3>
+
+            <div class="summary-row"><span>Guest Name</span><strong id="calcSumName">-</strong></div>
+            <div class="summary-row"><span>Room Type</span><strong id="calcSumRoom">-</strong></div>
+            <div class="summary-row"><span>Number of Nights</span><strong id="calcSumNights">0</strong></div>
+            <div class="summary-row"><span>Guests</span><strong id="calcSumGuests">0</strong></div>
+
+            <hr class="divider" />
+
+            <div class="summary-row"><span>Room Charges</span><strong id="calcRoomCharges">₹0</strong></div>
+            <div class="summary-row"><span>Extra Bed Charges</span><strong id="calcExtraCharges">₹0</strong></div>
+            <div class="summary-row"><span>GST &amp; Luxury Tax (12%)</span><strong id="calcTaxAmount">₹0</strong></div>
+
+            <hr class="divider" />
+
+            <div class="total-row">
+              <span>Estimated Total</span>
+              <span class="price-text" id="calcTotalAmount">₹0</span>
+            </div>
+
+            <button type="button" class="btn btn-full hidden" id="applyCalcToBookingBtn" style="margin-top: 20px;">
+              Use These Dates in Booking Form &darr;
+            </button>
+
+            <p class="muted-note">
+              Estimates are calculated from selected room tariff, nights stayed, extra beds, and 12% standard GST.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. BOOKING FORM ================= -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="booking-heading">Complete Your Booking</h2>
+          <p class="section-subtitle">Select your preferred room, verify live pricing, and confirm your stay instantly.</p>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Left: Booking Form -->
+          <div class="card card-pad">
+            <form id="hotelBookingForm" novalidate>
+              <!-- Selected Property -->
+              <div class="form-block">
+                <h3 class="block-title">1. Selected Property</h3>
+                <div class="selected-hotel-banner">
+                  <div>
+                    <h3 id="bookingHotelName">Radisson Blu Palace</h3>
+                    <p id="bookingHotelLocation">Tonk Road, Jaipur, Rajasthan</p>
+                  </div>
+                  <a href="#hotels" class="badge-dark">Change Hotel</a>
+                </div>
+              </div>
+
+              <!-- Stay & Room Details -->
+              <div class="form-block">
+                <h3 class="block-title">2. Stay &amp; Room Details</h3>
+                <div class="form-grid">
+                  <div class="input-group">
+                    <label for="bookCheckIn">Check-in Date *</label>
+                    <input type="date" id="bookCheckIn" required />
+                    <small class="error-msg" id="bookCheckInError"></small>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookCheckOut">Check-out Date *</label>
+                    <input type="date" id="bookCheckOut" required />
+                    <small class="error-msg" id="bookCheckOutError"></small>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookRoomType">Room Category *</label>
+                    <select id="bookRoomType"></select>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookRoomCount">Number of Rooms *</label>
+                    <select id="bookRoomCount">
+                      <option value="1" selected>1 Room</option>
+                      <option value="2">2 Rooms</option>
+                      <option value="3">3 Rooms</option>
+                      <option value="4">4 Rooms</option>
+                    </select>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookAdults">Adults *</label>
+                    <select id="bookAdults">
+                      <option value="1">1 Adult</option>
+                      <option value="2" selected>2 Adults</option>
+                      <option value="3">3 Adults</option>
+                      <option value="4">4 Adults</option>
+                    </select>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookChildren">Children</label>
+                    <select id="bookChildren">
+                      <option value="0" selected>0 Children</option>
+                      <option value="1">1 Child</option>
+                      <option value="2">2 Children</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Primary Guest Details -->
+              <div class="form-block">
+                <h3 class="block-title">3. Primary Guest Details</h3>
+                <div class="form-grid">
+                  <div class="input-group">
+                    <label for="bookGuestName">Full Name *</label>
+                    <input type="text" id="bookGuestName" placeholder="Enter your full name" required />
+                    <small class="error-msg" id="bookNameError"></small>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookGuestEmail">Email Address *</label>
+                    <input type="email" id="bookGuestEmail" placeholder="name@example.com" required />
+                    <small class="error-msg" id="bookEmailError"></small>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookGuestPhone">Phone Number *</label>
+                    <input type="tel" id="bookGuestPhone" placeholder="10-digit mobile number" maxlength="10" required />
+                    <small class="error-msg" id="bookPhoneError"></small>
+                  </div>
+
+                  <div class="input-group">
+                    <label for="bookIdProof">ID Proof Type</label>
+                    <select id="bookIdProof">
+                      <option value="Passport">Passport</option>
+                      <option value="Driving License">Driving License</option>
+                      <option value="Voter ID">Voter ID</option>
+                      <option value="Government ID">Government ID</option>
+                    </select>
+                  </div>
+
+                  <div class="input-group full-width">
+                    <label for="bookRequests">Special Requests (Optional)</label>
+                    <textarea id="bookRequests" rows="3" placeholder="Early check-in, airport pickup, dietary preferences..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Preference -->
+              <div class="form-block">
+                <h3 class="block-title">4. Payment Preference</h3>
+                <div class="payment-options">
+                  <label class="payment-radio">
+                    <input type="radio" name="paymentMethod" value="Pay at Hotel" checked />
+                    <span>Pay at Hotel</span>
+                  </label>
+                  <label class="payment-radio">
+                    <input type="radio" name="paymentMethod" value="UPI / QR" />
+                    <span>UPI / QR</span>
+                  </label>
+                  <label class="payment-radio">
+                    <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+                    <span>Credit / Debit Card</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-full">Confirm Booking</button>
+            </form>
+          </div>
+
+          <!-- Right: Sticky Live Fare Summary -->
+          <aside class="card summary-sticky">
+            <img id="bookingSummaryImg" class="summary-img" src="" alt="Selected Hotel" />
+            <div class="card-pad">
+              <h3 class="card-title" style="margin-bottom: 6px;">Booking Summary</h3>
+              <p id="bookingSummaryRoom" class="room-desc" style="margin-bottom: 14px;"></p>
+
+              <div class="summary-dates">
+                <div>
+                  <span>CHECK-IN</span>
+                  <strong id="sumCheckIn">--</strong>
+                </div>
+                <div>
+                  <span>CHECK-OUT</span>
+                  <strong id="sumCheckOut">--</strong>
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="summary-row">
+                <span>Room Rate (<span id="sumRate">₹0</span> &times; <span id="sumNights">1</span> Night)</span>
+                <strong id="sumBaseTotal">₹0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Rooms Selected</span>
+                <strong id="sumRoomsCount">1 Room</strong>
+              </div>
+              <div class="summary-row">
+                <span>Guests</span>
+                <strong id="sumGuestsCount">2 Adults, 0 Children</strong>
+              </div>
+              <div class="summary-row">
+                <span>GST &amp; Luxury Tax (12%)</span>
+                <strong id="sumTax">₹0</strong>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="total-row">
+                <span>Total Payable</span>
+                <span class="price-text" id="sumGrandTotal">₹0</span>
+              </div>
+
+              <p class="muted-note">Free cancellation up to 24 hours before check-in. No hidden charges.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ABOUT US & FACILITIES ================= -->
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <img
+            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
+            alt="Royal Hotel Luxury Interior"
+            class="about-img"
+          />
+          <div class="about-text">
+            <h2 class="about-heading">About Royal Hotel</h2>
+            <p>
+              Welcome to Royal Hotel. We bring together luxury rooms, heritage hospitality, and modern conveniences across India's most celebrated cities. Every stay is designed to deliver calm comfort, impeccable cleanliness, and genuine care.
+            </p>
+            <p>
+              From quick corporate stays in Delhi and Bengaluru to leisurely family holidays in Jaipur, Mumbai, Patna, and Kolkata, our seamless platform keeps discovery, price planning, booking, and reservation tracking all in one place.
+            </p>
+            <a href="#hotels" class="btn" style="margin-top: 10px;">Explore Rooms</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="facilities">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Premium Facilities</h2>
+          <p class="section-subtitle">Enjoy signature hospitality services included across our partner properties.</p>
+        </div>
+
+        <div class="facility-grid">
+          <div class="facility-card"><span class="facility-icon">🛏️</span><h3>Luxury Rooms</h3></div>
+          <div class="facility-card"><span class="facility-icon">🍽️</span><h3>Fine Restaurant</h3></div>
+          <div class="facility-card"><span class="facility-icon">🏊</span><h3>Swimming Pool</h3></div>
+          <div class="facility-card"><span class="facility-icon">📶</span><h3>Free High-Speed WiFi</h3></div>
+          <div class="facility-card"><span class="facility-icon">🚗</span><h3>Valet Parking</h3></div>
+          <div class="facility-card"><span class="facility-icon">🛎️</span><h3>24/7 Room Service</h3></div>
+          <div class="facility-card"><span class="facility-icon">❄️</span><h3>Air Conditioning</h3></div>
+          <div class="facility-card"><span class="facility-icon">🔒</span><h3>24/7 Security</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. USER PROFILE & BOOKING HISTORY ================= -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-heading">
+          <h2>My Account &amp; Booking History</h2>
+          <p class="section-subtitle">Manage your personal guest profile and track all reservations made on this site.</p>
+        </div>
+
+        <!-- Account Banner & Switcher -->
+        <div class="profile-banner">
+          <div>
+            <p class="hero-eyebrow" style="text-align: left; margin-bottom: 6px;">MY ACCOUNT</p>
+            <h3>Welcome, <span id="welcomeUserName">Lucky</span>!</h3>
+            <p style="color: #e4e4e4;">Every booking you confirm above automatically appears below.</p>
+          </div>
+          <div class="switcher-box">
+            <label for="userSwitcher">Active Profile:</label>
+            <select id="userSwitcher"></select>
+          </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="card card-pad" style="margin-bottom: 35px;">
+          <div class="profile-top-row">
+            <div class="profile-identity">
+              <div class="avatar" id="avatarInitial">L</div>
+              <div>
+                <h3 id="profileDisplayName" style="font-size: 22px; margin-bottom: 4px;">Lucky</h3>
+                <p style="color: var(--secondary-text); margin-bottom: 6px;">ROYAL HOTEL Member</p>
+                <span class="badge-gold">Verified Guest</span>
+              </div>
+            </div>
+            <button type="button" class="btn" id="editProfileBtn">Edit Profile</button>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-grid">
+              <div class="input-group">
+                <label for="profName">Full Name</label>
+                <input type="text" id="profName" disabled required />
+              </div>
+              <div class="input-group">
+                <label for="profEmail">Email Address</label>
+                <input type="email" id="profEmail" disabled required />
+              </div>
+              <div class="input-group">
+                <label for="profPhone">Phone Number</label>
+                <input type="tel" id="profPhone" maxlength="10" disabled required />
+              </div>
+              <div class="input-group">
+                <label for="profDob">Date of Birth</label>
+                <input type="date" id="profDob" disabled />
+              </div>
+              <div class="input-group">
+                <label for="profGender">Gender</label>
+                <select id="profGender" disabled>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="profCity">City</label>
+                <input type="text" id="profCity" disabled />
+              </div>
+              <div class="input-group full-width">
+                <label for="profAddress">Full Address</label>
+                <textarea id="profAddress" rows="2" disabled></textarea>
+              </div>
+            </div>
+
+            <div class="btn-row hidden" id="profileFormActions" style="margin-top: 18px;">
+              <button type="submit" class="btn">Save Changes</button>
+              <button type="button" class="btn btn-dark" id="cancelProfileEditBtn">Cancel</button>
+            </div>
+            <p class="success-msg" id="profileStatusMsg"></p>
+          </form>
+        </div>
+
+        <!-- Booking History Card -->
+        <div class="card card-pad">
+          <h3 class="card-title">Booking Summary &amp; History</h3>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">🏨</span>
+              <p>Total Bookings</p>
+              <strong id="statTotal">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">✓</span>
+              <p>Confirmed</p>
+              <strong id="statConfirmed">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⌛</span>
+              <p>Pending</p>
+              <strong id="statPending">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">✕</span>
+              <p>Cancelled</p>
+              <strong id="statCancelled">0</strong>
+            </div>
+          </div>
+
+          <div class="history-toolbar">
+            <input type="search" id="historySearchInput" placeholder="Search by hotel name, city, or Booking ID..." />
+            <select id="historyStatusFilter">
+              <option value="All">All Bookings</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="history-grid" id="bookingHistoryList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTACT US ================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Contact Us</h2>
+          <p class="section-subtitle">Have a question about reservations or group bookings? We are available 24/7.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Contact Information</h3>
+            <p>
+              📍 <strong>Address</strong><br />
+              Royal Hotel, Main Road,<br />
+              Bhopal, Madhya Pradesh, India
+            </p>
+            <p>
+              📞 <strong>Phone</strong><br />
+              <a href="tel:+917001519561">+91 70015 19561</a>
+            </p>
+            <p>
+              ✉️ <strong>Email</strong><br />
+              <a href="mailto:info@royalhotel.com">info@royalhotel.com</a>
+            </p>
+            <p>
+              🕒 <strong>Working Hours</strong><br />
+              Monday - Sunday<br />
+              24 Hours Available
+            </p>
+          </div>
+
+          <div class="card card-pad">
+            <h3 class="card-title">Send Us A Message</h3>
+            <form id="contactForm">
+              <div class="input-group">
+                <label for="contactName">Your Name *</label>
+                <input type="text" id="contactName" placeholder="Enter your name" required />
+              </div>
+
+              <div class="form-grid">
+                <div class="input-group">
+                  <label for="contactEmail">Email Address *</label>
+                  <input type="email" id="contactEmail" placeholder="Enter your email" required />
+                </div>
+                <div class="input-group">
+                  <label for="contactPhone">Phone Number *</label>
+                  <input type="tel" id="contactPhone" placeholder="10-digit mobile number" maxlength="10" required />
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="contactSubject">Subject *</label>
+                <select id="contactSubject" required>
+                  <option value="">Select Subject</option>
+                  <option value="Room Booking">Room Booking</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="4" placeholder="Write your message..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-full">Send Message via WhatsApp</button>
+              <p class="success-msg" id="contactStatusMsg"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <h3>ROYAL HOTEL</h3>
+    <p>Experience Luxury, Comfort &amp; Royal Hospitality Across India</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#booking">Book Now</a>
+      <a href="#about">About</a>
+      <a href="#profile">Profile</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>&copy; 2026 Royal Hotel. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ================= MODAL 1: HOTEL DETAIL VIEW ================= -->
+  <div class="modal-overlay" id="hotelDetailModal">
+    <div class="modal-box modal-large">
+      <button type="button" class="modal-close-x" data-close-modal="hotelDetailModal" aria-label="Close">&times;</button>
+
+      <div class="detail-gallery">
+        <img id="detailMainImg" src="" alt="Hotel Main View" class="detail-main-img" />
+        <div class="detail-side-imgs">
+          <img id="detailSideImg1" src="" alt="Hotel Suite" />
+          <img id="detailSideImg2" src="" alt="Hotel Interior" />
+        </div>
+      </div>
+
+      <div class="detail-header-row">
+        <div>
+          <h2 id="detailHotelName" style="text-align: left; font-size: 28px; margin-bottom: 4px;"></h2>
+          <p id="detailHotelLocation" style="color: var(--secondary-text);"></p>
+        </div>
+        <span class="badge-dark" id="detailHotelRating"></span>
+      </div>
+
+      <p id="detailHotelDesc" class="room-desc" style="margin: 14px 0;"></p>
+
+      <div class="amenity-tags" id="detailAmenities"></div>
+
+      <h3 class="block-title" style="margin-top: 18px;">Available Room Categories</h3>
+      <div id="detailRoomsList"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: LOGIN & REGISTER ================= -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close-x" data-close-modal="authModal" aria-label="Close">&times;</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <h3 class="card-title" style="text-align: center;">Welcome Back</h3>
+        <div class="demo-box">
+          <strong>Demo Login:</strong> <code>lucky@example.com</code> / <code>password123</code>
+        </div>
+
+        <div class="input-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required />
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-box">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <span class="eye-icon" data-toggle-pass="loginPassword">👁</span>
+          </div>
+        </div>
+
+        <p class="error-msg" id="loginError"></p>
+        <button type="submit" class="btn btn-full" style="margin-top: 10px;">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden">
+        <h3 class="card-title" style="text-align: center;">Create Account</h3>
+
+        <div class="input-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your full name" required />
+        </div>
+        <div class="input-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="Enter your email" required />
+        </div>
+        <div class="input-group">
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+        <div class="input-group">
+          <label for="regPassword">Password</label>
+          <div class="password-box">
+            <input type="password" id="regPassword" placeholder="Minimum 8 characters" minlength="8" required />
+            <span class="eye-icon" data-toggle-pass="regPassword">👁</span>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <div class="password-box">
+            <input type="password" id="regConfirmPassword" placeholder="Confirm your password" minlength="8" required />
+            <span class="eye-icon" data-toggle-pass="regConfirmPassword">👁</span>
+          </div>
+        </div>
+
+        <p class="error-msg" id="registerError"></p>
+        <button type="submit" class="btn btn-full" style="margin-top: 10px;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: BOOKING CONFIRMATION ================= -->
+  <div class="modal-overlay" id="confirmationModal">
+    <div class="modal-box" style="text-align: center;">
+      <div class="modal-check-icon">&#10003;</div>
+      <h3 style="font-size: 24px; margin-bottom: 8px;">Booking Confirmed!</h3>
+      <p style="text-align: center; color: var(--secondary-text); margin-bottom: 18px;">
+        Thank you, <strong id="confirmGuestName">Guest</strong>. Your stay is reserved and saved in your booking history.
+      </p>
+
+      <div class="receipt-box">
+        <p><strong>Booking ID:</strong> <span id="confirmBookingId"></span></p>
+        <p><strong>Hotel:</strong> <span id="confirmHotelName"></span></p>
+        <p><strong>Room:</strong> <span id="confirmRoomName"></span></p>
+        <p><strong>Dates:</strong> <span id="confirmDates"></span></p>
+        <p><strong>Total Amount:</strong> <span class="price-text" style="font-size: 18px;" id="confirmTotal"></span></p>
+      </div>
+
+      <div class="btn-row" style="justify-content: center;">
+        <a href="#profile" class="btn" id="goToHistoryBtn">View Booking History</a>
+        <button type="button" class="btn btn-dark" data-close-modal="confirmationModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
